@@ -1,0 +1,48 @@
+---
+import '../../styles/home/home-loader.css';
+---
+
+<script is:inline>
+  document.documentElement.classList.add('home-loader-active');
+  window.setTimeout(() => {
+    const loader = document.querySelector('[data-home-loader]');
+    if (!loader) return;
+    loader.remove();
+    document.documentElement.classList.remove('home-loader-active');
+    window.dispatchEvent(new CustomEvent('home-loader:complete'));
+  }, 2600);
+</script>
+
+<div class="home-loader" data-home-loader role="status" aria-label="Graphic Oasis is loading">
+  <div class="home-loader__panel home-loader__panel--top" aria-hidden="true"></div>
+  <div class="home-loader__panel home-loader__panel--bottom" aria-hidden="true"></div>
+  <div class="home-loader__glow" aria-hidden="true"></div>
+
+  <div class="home-loader__content">
+    <div class="home-loader__stage" aria-hidden="true">
+      <span class="home-loader__orbit home-loader__orbit--outer"></span>
+      <span class="home-loader__orbit home-loader__orbit--middle"></span>
+      <span class="home-loader__orbit home-loader__orbit--inner"></span>
+      <span class="home-loader__spark home-loader__spark--one"></span>
+      <span class="home-loader__spark home-loader__spark--two"></span>
+
+      <div class="home-loader__logo-stack">
+        <img class="home-loader__logo-layer home-loader__logo-layer--four" src="/brand/mark.svg" alt="" />
+        <img class="home-loader__logo-layer home-loader__logo-layer--three" src="/brand/mark.svg" alt="" />
+        <img class="home-loader__logo-layer home-loader__logo-layer--two" src="/brand/mark.svg" alt="" />
+        <img class="home-loader__logo-layer home-loader__logo-layer--one" src="/brand/mark.svg" alt="" />
+        <img class="home-loader__logo-layer home-loader__logo-layer--front" src="/brand/mark.svg" alt="" />
+      </div>
+    </div>
+
+    <div class="home-loader__brand" aria-hidden="true">
+      <span>Graphic</span><span>Oasis</span>
+    </div>
+    <p class="home-loader__label" aria-hidden="true">Ideas taking shape</p>
+    <div class="home-loader__progress" aria-hidden="true">
+      <span class="home-loader__progress-bar"></span>
+    </div>
+  </div>
+</div>
+
+<script src="../../scripts/home/home-loader.ts"></script>

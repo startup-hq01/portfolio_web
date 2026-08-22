@@ -1,0 +1,61 @@
+---
+import HomeLoader from '../components/home/HomeLoader.astro';
+import '../styles/site-interactions.css';
+import '../styles/navigation/navigation.css';
+
+const {
+  title = 'Graphic Oasis',
+  description = 'Visual identity and marketing design by Nadeeshan Maduranga.',
+  showHomeLoader = false,
+} = Astro.props;
+const path = Astro.url.pathname;
+const pageKey = path === '/' ? 'home' : path.split('/').filter(Boolean).join('-');
+const links = [['Home','/'],['Projects','/projects'],['Packages','/packages'],['About','/about'],['Contact','/contact']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>{title} · Graphic Oasis</title>
+  </head>
+  <body data-page={pageKey}>
+    {showHomeLoader && <HomeLoader />}
+    <div class="site-page-transition" data-site-transition aria-hidden="true">
+      <div class="site-page-transition__panel site-page-transition__panel--top" data-site-transition-top></div>
+      <div class="site-page-transition__panel site-page-transition__panel--bottom" data-site-transition-bottom></div>
+      <div class="site-page-transition__brand" data-site-transition-brand>
+        <img src="/brand/mark.svg" alt="" />
+        <strong>GRAPHIC<span>OASIS</span></strong>
+        <small data-site-transition-label>{title}</small>
+      </div>
+      <span class="site-page-transition__line" data-site-transition-line></span>
+    </div>
+    <script is:inline>document.documentElement.classList.add('site-transition-active');</script>
+    <div class="noise"></div>
+    <header class="site-header" data-site-header>
+      <span class="site-header__spotlight" data-nav-spotlight aria-hidden="true"></span>
+      <a class="brand" href="/" aria-label="Graphic Oasis home"><img src="/brand/mark.svg" alt="" /><span>GRAPHIC<span>OASIS</span></span></a>
+      <button class="menu-button" aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav id="site-navigation" aria-label="Main navigation">
+        {links.map(([label,href]) => <a class:list={{active: href === '/' ? path === '/' : path.startsWith(href)}} href={href}><span>{label}</span><i aria-hidden="true"></i></a>)}
+      </nav>
+      <a class="header-cta" href="/contact">Start a project <span>↗</span></a>
+      <span class="site-header__progress" data-nav-progress aria-hidden="true"></span>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer" data-site-footer>
+      <div><img src="/brand/mark.svg" alt="" /><p>Making ambitious brands<br/>impossible to overlook.</p></div>
+      <div class="footer-links"><a href="/projects">Work</a><a href="/packages">Packages</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+      <div class="footer-meta"><a href="mailto:graphicoasisnm@gmail.com">graphicoasisnm@gmail.com</a><p>Pitigala, Galle, Sri Lanka</p></div>
+      <p class="copyright">© {new Date().getFullYear()} Graphic Oasis. Built with intention.</p>
+    </footer>
+    <script src="../scripts/navigation/navigation.ts"></script>
+    <script src="../scripts/site-interactions.ts"></script>
+  </body>
+</html>

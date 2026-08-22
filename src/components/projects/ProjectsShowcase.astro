@@ -1,0 +1,78 @@
+---
+interface Project {
+  slug: string;
+  title: string;
+  type: string;
+  year: string;
+  summary: string;
+  services: string[];
+  colors: string[];
+  monogram: string;
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="selected-work" class="projects-showcase projects-section" aria-labelledby="showcase-heading">
+  <div class="projects-shell">
+    <div class="projects-section-head" data-projects-reveal>
+      <div>
+        <p class="projects-kicker projects-kicker--dark"><span></span>Featured work</p>
+        <h2 id="showcase-heading">Two identities.<br /><em>One clear standard.</em></h2>
+      </div>
+      <p class="projects-section-head__copy">
+        Each project begins with a different problem. The outcome is always a clear, ownable visual world made to move with the business.
+      </p>
+    </div>
+
+    <div class="projects-showcase__list">
+      {projects.map((project, index) => (
+        <a
+          href={`/projects/${project.slug}`}
+          class:list={['projects-case', { 'projects-case--reverse': index % 2 === 1 }]}
+          style={`--case-primary:${project.colors[0]};--case-accent:${project.colors[1]};--case-soft:${project.colors[2]};`}
+          aria-label={`View ${project.title} project`}
+          data-projects-case
+          data-projects-tilt
+        >
+          <div class="projects-case__visual" data-projects-case-visual>
+            <div class="projects-case__grid"></div>
+            <span class="projects-case__number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="projects-case__sector">Selected identity / {project.year}</span>
+
+            <div class="projects-case__rings" data-projects-rings>
+              <i></i><i></i><i></i>
+            </div>
+            <strong class="projects-case__monogram">{project.monogram}</strong>
+            <span class="projects-case__coordinate">06.0329° N&nbsp;&nbsp; 80.2168° E</span>
+          </div>
+
+          <div class="projects-case__content">
+            <div class="projects-case__meta">
+              <span>{project.type}</span>
+              <span>{project.year}</span>
+            </div>
+
+            <div>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+            </div>
+
+            <div class="projects-case__services" data-projects-services>
+              {project.services.map((service) => <span>{service}</span>)}
+            </div>
+
+            <div class="projects-case__link">
+              <span>Explore case study</span>
+              <i aria-hidden="true">↗</i>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactHero from '../components/contact/ContactHero.astro';
+import ContactWorkspace from '../components/contact/ContactWorkspace.astro';
+import { contact } from '../data/site.js';
+import '../styles/global.css';
+import '../styles/contact/contact-page.css';
+---
+
+<Layout
+  title="Contact"
+  description="Start a brand identity or design project with Graphic Oasis. Tell us what you are building and where you want it to go."
+>
+  <div class="contact-page" data-contact-page>
+    <ContactHero />
+    <ContactWorkspace contact={contact} />
+  </div>
+
+  <script src="../scripts/contact/contact-page.ts"></script>
+</Layout>

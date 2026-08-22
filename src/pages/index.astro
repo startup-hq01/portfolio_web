@@ -1,17 +1,28 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeStats from '../components/home/HomeStats.astro';
+import HomeProjects from '../components/home/HomeProjects.astro';
+import HomeMarquee from '../components/home/HomeMarquee.astro';
+import HomePackages from '../components/home/HomePackages.astro';
+import HomeFounder from '../components/home/HomeFounder.astro';
+import HomeCta from '../components/home/HomeCta.astro';
+import '../styles/global.css';
+import '../styles/home/home-page.css';
+import { projects, logoPackages, formatLkr } from '../data/site.js';
 
+const featuredPackages = logoPackages.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout showHomeLoader title="Brand identities built to move" description="Graphic Oasis creates distinctive visual identities and marketing design for ambitious brands.">
+  <div class="home-page" data-home-page>
+    <HomeHero />
+    <HomeStats />
+    <HomeProjects projects={projects} />
+    <HomeMarquee />
+    <HomePackages packages={featuredPackages} formatLkr={formatLkr} />
+    <HomeFounder />
+    <HomeCta />
+  </div>
+  <script src="../scripts/home/home-page.ts"></script>
+</Layout>

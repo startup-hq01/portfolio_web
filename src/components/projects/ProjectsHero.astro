@@ -1,0 +1,58 @@
+---
+interface Props {
+  projectCount: number;
+}
+
+const { projectCount } = Astro.props;
+const formattedCount = String(projectCount).padStart(2, '0');
+---
+
+<section class="projects-hero" aria-labelledby="projects-heading" data-projects-hero>
+  <div class="projects-shell projects-hero__grid">
+    <div class="projects-hero__copy">
+      <p class="projects-kicker" data-projects-intro>
+        <span></span>
+        Selected portfolio / 2025
+      </p>
+
+      <h1 id="projects-heading" class="projects-hero__title">
+        <span class="projects-hero__mask"><span data-projects-title>Work with</span></span>
+        <span class="projects-hero__mask projects-hero__mask--accent"><span data-projects-title>character.</span></span>
+      </h1>
+
+      <div class="projects-hero__intro" data-projects-intro>
+        <p>Identity systems shaped by strategy, refined through craft, and designed to stay memorable.</p>
+        <a href="#selected-work" class="projects-hero__jump">
+          Explore the work
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="projects-hero__visual" aria-hidden="true" data-projects-hero-visual>
+      <div class="projects-hero__aura"></div>
+      <div class="projects-hero__orbit projects-hero__orbit--outer"><i></i></div>
+      <div class="projects-hero__orbit projects-hero__orbit--inner"><i></i></div>
+
+      <div class="projects-hero__disc projects-hero__disc--back" data-projects-disc>
+        <span>GO</span>
+        <small>Creative renewal</small>
+      </div>
+      <div class="projects-hero__disc projects-hero__disc--front" data-projects-disc>
+        <span>CC</span>
+        <small>Corporate clarity</small>
+      </div>
+
+      <div class="projects-hero__badge projects-hero__badge--count">
+        <strong>{formattedCount}</strong>
+        <span>Selected<br />case studies</span>
+      </div>
+      <div class="projects-hero__badge projects-hero__badge--place">Sri Lanka → Worldwide</div>
+    </div>
+  </div>
+
+  <div class="projects-hero__side-note" aria-hidden="true">
+    <span>Scroll to discover</span>
+    <i data-projects-scroll-cue></i>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+---
+interface Contact {
+  email: string;
+  phone: string;
+  whatsapp: string;
+  location: string;
+}
+
+interface Props {
+  contact: Contact;
+}
+
+const { contact } = Astro.props;
+---
+
+<section id="contact-workspace" class="contact-workspace contact-section" aria-labelledby="contact-workspace-heading">
+  <div class="contact-shell">
+    <header class="contact-section-head" data-contact-reveal>
+      <div>
+        <p class="contact-kicker contact-kicker--dark"><span></span>Choose your route</p>
+        <h2 id="contact-workspace-heading">A good project starts<br />with a <em>clear hello.</em></h2>
+      </div>
+      <p>Use the form for a detailed brief, or reach out directly if you already know the conversation you want to start.</p>
+    </header>
+
+    <div class="contact-workspace__grid">
+      <aside class="contact-channels" aria-label="Direct contact options">
+        <div class="contact-channels__intro" data-contact-reveal>
+          <span class="contact-channels__number">01</span>
+          <h3>Direct<br />contact.</h3>
+          <p>Quick questions are welcome. Expect a thoughtful reply, usually within one business day.</p>
+        </div>
+
+        <div class="contact-channels__list" data-contact-stagger>
+          <a class="contact-channel" href={`mailto:${contact.email}`} data-contact-card>
+            <span class="contact-channel__icon" aria-hidden="true">@</span>
+            <div><small>Email</small><strong>{contact.email}</strong></div>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a class="contact-channel" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" data-contact-card>
+            <span class="contact-channel__icon" aria-hidden="true">W</span>
+            <div><small>WhatsApp</small><strong>{contact.phone}</strong></div>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <article class="contact-channel contact-channel--static" data-contact-card>
+            <span class="contact-channel__icon" aria-hidden="true">⌖</span>
+            <div><small>Studio</small><strong>{contact.location}</strong></div>
+            <i aria-hidden="true">•</i>
+          </article>
+        </div>
+      </aside>
+
+      <form class="contact-form contact-form--enhanced" id="contact-form" data-contact-form novalidate>
+        <div class="contact-form__top">
+          <div><span class="contact-form__number">02</span><h3>Project brief.</h3></div>
+          <span class="contact-form__status"><i></i>Secure inquiry</span>
+        </div>
+
+        <div class="contact-form__grid">
+          <div class="field contact-field" data-contact-field>
+            <label for="name">Your name</label>
+            <input id="name" name="name" required placeholder="How should we address you?" />
+          </div>
+          <div class="field contact-field" data-contact-field>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="you@company.com" />
+          </div>
+          <div class="field contact-field contact-field--full" data-contact-field>
+            <label for="service">What can we help with?</label>
+            <select id="service" name="service">
+              <option>Brand identity</option>
+              <option>Logo design</option>
+              <option>Social media design</option>
+              <option>Marketing material</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field contact-field contact-field--full" data-contact-field>
+            <label for="message">Tell us about the project</label>
+            <textarea id="message" name="message" required placeholder="A few details about your goals, timeline, and budget..."></textarea>
+          </div>
+        </div>
+
+        <div class="contact-form__bottom" data-contact-field>
+          <p id="contact-form-note">This opens your email app with everything ready to send.</p>
+          <button class="button contact-button" type="submit">
+            <span>Send inquiry</span>
+            <i aria-hidden="true">↗</i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+const { packages, formatLkr } = Astro.props;
+---
+
+<section class="home-section home-offers" aria-labelledby="home-offers-title">
+  <div class="home-shell">
+    <header class="home-section-head home-section-head--compact" data-home-reveal>
+      <div>
+        <p class="home-kicker"><span class="home-kicker__line"></span>Clear ways to begin</p>
+        <h2 id="home-offers-title">Choose your<br/><em>starting point.</em></h2>
+      </div>
+      <a class="home-button home-button--dark" href="/packages"><span>Compare packages</span><span aria-hidden="true">→</span></a>
+    </header>
+
+    <div class="home-offers__grid" data-home-stagger>
+      {packages.map((item, index) => (
+        <article class:list={['home-package', { 'home-package--featured': item.featured }]}>
+          <div class="home-package__topline">
+            <span>0{index + 1}</span>
+            <span>{item.featured ? 'Most popular' : 'Logo identity'}</span>
+          </div>
+          <h3>{item.name}</h3>
+          <p class="home-package__price">{formatLkr(item.price)}</p>
+          <p class="home-package__note">{item.note}</p>
+          <ul>
+            {item.features.slice(0, 4).map((feature) => <li>{feature}</li>)}
+          </ul>
+          <a class="home-package__link" href={`/packages?package=${item.name.toLowerCase()}`}>Build this package <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

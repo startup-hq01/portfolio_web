@@ -1,0 +1,34 @@
+---
+const principles = [
+  { title: 'Clarity', text: 'Every choice should make the brand easier to understand, not harder to decode.' },
+  { title: 'Precision', text: 'Good systems are built through care—from the broad idea down to the smallest detail.' },
+  { title: 'Original thinking', text: 'The goal is a visual world that belongs unmistakably to one business.' },
+  { title: 'Useful beauty', text: 'A memorable identity must also work confidently in the real places a brand appears.' },
+];
+---
+
+<section class="about-principles about-section" aria-labelledby="about-principles-heading">
+  <div class="about-shell">
+    <header class="about-section-head" data-about-reveal>
+      <div>
+        <p class="about-kicker about-kicker--dark"><span></span>How the studio thinks</p>
+        <h2 id="about-principles-heading">Four principles.<br /><em>One clear approach.</em></h2>
+      </div>
+      <p>Distinctive design is never decoration alone. It is the visible result of making deliberate decisions in the right order.</p>
+    </header>
+
+    <div class="about-principles__grid" data-about-stagger>
+      {principles.map((principle, index) => (
+        <article class="about-principle" data-about-tilt>
+          <span class="about-principle__index">0{index + 1}</span>
+          <div class="about-principle__icon" aria-hidden="true"><i></i><i></i></div>
+          <div>
+            <h3>{principle.title}</h3>
+            <p>{principle.text}</p>
+          </div>
+          <span class="about-principle__arrow" aria-hidden="true">↗</span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

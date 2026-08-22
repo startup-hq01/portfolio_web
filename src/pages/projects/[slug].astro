@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro'; import '../../styles/global.css'; import { projects } from '../../data/site.js';
+export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}))}
+const { project } = Astro.props; const [c1,c2,c3]=project.colors;
+---
+<Layout title={project.title} description={project.summary}>
+  <section class="project-detail-hero" style={`background:linear-gradient(145deg,${c1},${c2})`}><div class="wrap" data-reveal><p class="eyebrow">{project.type}</p><h1 class="display">{project.title}</h1><div class="project-meta"><div><span>Client</span>{project.client}</div><div><span>Year</span>{project.year}</div><div><span>Services</span>{project.services.length} disciplines</div></div></div></section>
+  <section class="section"><div class="wrap"><div class="grid case-intro" data-reveal><div><p class="eyebrow">The project</p><h2 class="section-title">A clear idea,<br/>made visible.</h2></div><p>{project.summary} The result is a flexible visual language that feels coherent across every customer touchpoint while leaving space for the brand to evolve.</p></div><div class="grid case-visuals"><div class="case-block" style={`background:${c1};color:${c2}`} data-reveal>{project.monogram}</div><div class="case-block small" style={`background:${c2};color:${c1}`} data-reveal>{project.monogram}</div><div class="case-block small" style={`background:${c3};color:${c1}`} data-reveal>→</div><div class="case-block" style={`background:linear-gradient(135deg,${c1},${c2});color:white`} data-reveal>{project.title}</div></div></div></section>
+  <section class="section" style="background:white"><div class="wrap grid case-intro"><div><p class="eyebrow">What we delivered</p><h2 class="section-title">Built as<br/>a system.</h2></div><ul class="features" style="font-size:20px">{project.services.map(s=><li>{s}</li>)}</ul></div></section>
+  <section class="section"><div class="wrap cta-panel"><p class="eyebrow">Next project</p><h2 class="section-title">Want your brand to feel this considered?</h2><a class="button light" href="/contact">Let’s work together ↗</a></div></section>
+</Layout>

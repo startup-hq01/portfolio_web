@@ -1,0 +1,178 @@
+html.home-loader-active,
+html.home-loader-active body {
+  overflow: hidden;
+}
+
+.home-loader {
+  position: fixed;
+  z-index: 30000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #07152a;
+  isolation: isolate;
+}
+
+.home-loader__panel {
+  position: absolute;
+  z-index: -2;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background:
+    linear-gradient(115deg, rgba(0, 194, 168, 0.11), transparent 38%),
+    #07152a;
+  will-change: transform;
+}
+
+.home-loader__panel--top { top: 0; }
+.home-loader__panel--bottom { bottom: 0; transform: rotate(180deg); }
+
+.home-loader__glow {
+  position: absolute;
+  z-index: -1;
+  width: min(76vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 194, 168, 0.25), rgba(10, 40, 70, 0.12) 38%, transparent 68%);
+  filter: blur(16px);
+}
+
+.home-loader__content {
+  display: grid;
+  place-items: center;
+  width: min(92vw, 560px);
+  perspective: 1200px;
+  will-change: transform, opacity;
+}
+
+.home-loader__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(210px, 30vw, 310px);
+  aspect-ratio: 1;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.home-loader__logo-stack {
+  position: relative;
+  z-index: 2;
+  width: 44%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.home-loader__logo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+  will-change: filter, opacity;
+}
+
+.home-loader__logo-layer--four { transform: translate3d(20px, 10px, -44px); opacity: 0.12; }
+.home-loader__logo-layer--three { transform: translate3d(15px, 8px, -33px); opacity: 0.18; }
+.home-loader__logo-layer--two { transform: translate3d(10px, 5px, -22px); opacity: 0.24; }
+.home-loader__logo-layer--one { transform: translate3d(5px, 3px, -11px); opacity: 0.32; }
+.home-loader__logo-layer--front {
+  transform: translateZ(12px);
+  filter: brightness(0) invert(1) drop-shadow(0 0 24px rgba(63, 255, 226, 0.58));
+}
+
+.home-loader__orbit {
+  position: absolute;
+  border: 1px solid rgba(84, 242, 218, 0.4);
+  border-radius: 50%;
+  box-shadow: inset 0 0 32px rgba(0, 194, 168, 0.045), 0 0 28px rgba(0, 194, 168, 0.07);
+  will-change: transform, opacity;
+}
+
+.home-loader__orbit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5afbe3;
+  box-shadow: 0 0 18px #00c2a8;
+}
+
+.home-loader__orbit--outer { inset: 2%; transform: rotateX(68deg) rotateZ(24deg); }
+.home-loader__orbit--middle { inset: 15%; transform: rotateY(68deg) rotateZ(-20deg); }
+.home-loader__orbit--inner { inset: 29%; border-color: rgba(255, 255, 255, 0.3); }
+
+.home-loader__spark {
+  position: absolute;
+  z-index: 4;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 9px #fff, 0 0 25px #00c2a8;
+  will-change: transform, opacity;
+}
+
+.home-loader__spark--one { top: 21%; right: 18%; }
+.home-loader__spark--two { bottom: 24%; left: 19%; width: 4px; height: 4px; }
+
+.home-loader__brand {
+  display: flex;
+  gap: 0.18em;
+  margin-top: 4px;
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  perspective: 600px;
+}
+
+.home-loader__brand span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.home-loader__brand span:last-child {
+  color: #43dfc8;
+  font-weight: 400;
+}
+
+.home-loader__label {
+  margin-top: 12px;
+  color: rgba(220, 232, 242, 0.58);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.home-loader__progress {
+  width: min(58vw, 260px);
+  height: 1px;
+  margin-top: 25px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.home-loader__progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #43dfc8 25%, #fff 75%, #43dfc8);
+  box-shadow: 0 0 14px #00c2a8;
+  will-change: transform;
+}
+
+@media (max-width: 620px) {
+  .home-loader__stage { width: 230px; }
+  .home-loader__glow { width: 120vw; }
+  .home-loader__brand { font-size: 28px; }
+}

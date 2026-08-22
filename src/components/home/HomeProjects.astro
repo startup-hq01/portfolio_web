@@ -1,0 +1,44 @@
+---
+const { projects } = Astro.props;
+---
+
+<section class="home-section home-work" aria-labelledby="home-work-title">
+  <div class="home-shell">
+    <header class="home-section-head" data-home-reveal>
+      <div>
+        <p class="home-kicker"><span class="home-kicker__line"></span>Selected work</p>
+        <h2 id="home-work-title">Brands with a<br/><em>point of view.</em></h2>
+      </div>
+      <div class="home-section-head__aside">
+        <p>Every project begins with a clear idea and becomes a visual system built to feel memorable wherever it appears.</p>
+        <a class="home-text-link home-text-link--dark" href="/projects">View all projects <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <div class="home-work__grid" data-home-stagger>
+      {projects.map((project, index) => (
+        <a
+          class="home-project"
+          href={`/projects/${project.slug}`}
+          style={`--project-primary:${project.colors[0]};--project-accent:${project.colors[1]};--project-soft:${project.colors[2]}`}
+          data-home-tilt
+        >
+          <div class="home-project__top">
+            <span class="home-project__index">0{index + 1}</span>
+            <span class="home-project__type">{project.type}</span>
+            <span class="home-project__year">{project.year}</span>
+          </div>
+          <div class="home-project__visual" aria-hidden="true">
+            <span class="home-project__ring home-project__ring--one"></span>
+            <span class="home-project__ring home-project__ring--two"></span>
+            <strong>{project.monogram}</strong>
+          </div>
+          <div class="home-project__bottom">
+            <div><h3>{project.title}</h3><p>{project.services.slice(0, 3).join(' · ')}</p></div>
+            <span class="home-project__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

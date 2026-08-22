@@ -1,0 +1,14 @@
+---
+const services = ['Brand identity', 'Logo systems', 'Social media', 'Marketing design', 'Creative direction'];
+---
+
+<div class="home-marquee" aria-label="Graphic Oasis services" data-home-marquee-root>
+  <div class="home-marquee__track" data-home-marquee>
+    <div class="home-marquee__group" data-home-marquee-group>
+      {services.map((service) => <span>{service}<i aria-hidden="true">✦</i></span>)}
+    </div>
+    <div class="home-marquee__group" data-home-marquee-group aria-hidden="true">
+      {services.map((service) => <span>{service}<i aria-hidden="true">✦</i></span>)}
+    </div>
+  </div>
+</div>

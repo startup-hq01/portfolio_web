@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AboutHero from '../components/about/AboutHero.astro';
+import AboutStory from '../components/about/AboutStory.astro';
+import AboutPrinciples from '../components/about/AboutPrinciples.astro';
+import AboutCta from '../components/about/AboutCta.astro';
+import '../styles/global.css';
+import '../styles/about/about-page.css';
+---
+
+<Layout
+  title="About"
+  description="Meet Nadeeshan Maduranga and the thinking behind Graphic Oasis, an independent Sri Lankan visual identity studio."
+>
+  <div class="about-page" data-about-page>
+    <AboutHero />
+    <AboutStory />
+    <AboutPrinciples />
+    <AboutCta />
+  </div>
+
+  <script src="../scripts/about/about-page.ts"></script>
+</Layout>
